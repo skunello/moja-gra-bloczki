@@ -1,0 +1,15 @@
+{
+  "name": "Klocki Poisona",
+  "short_name": "Klocki Poisona",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffb6c1",
+  "theme_color": "#db7093",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+:root {
+    --bg-color: #ffb6c1;       
+    --grid-bg: #db7093;        
+    --cell-bg: #ffe4e1;        
+    --text-color: #800020;     
+    --block-color: #00cec9;
+    --block-border: #019b98;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    touch-action: none; 
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24'%3E%3Cpath fill='%23c2185b' fill-opacity='0.1' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+    overflow: hidden; 
+}
+
+#game-container {
+    width: 100%;
+    max-width: 400px; 
+    padding: 15px; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(194, 24, 91, 0.15);
+    backdrop-filter: blur(4px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 0 5px;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    gap: 2px;
+    background-color: var(--grid-bg);
+    padding: 4px;
+    border-radius: 8px;
+    aspect-ratio: 1 / 1; 
+}
+
+.cell {
+    background-color: var(--cell-bg);
+    border-radius: 4px;
+}
+
+.cell.filled {
+    background-color: var(--block-color); 
+    box-shadow: inset 2px 2px 4px rgba(255,255,255,0.4), 
+                inset -2px -2px 4px rgba(0,0,0,0.3);
+    border: 1px solid var(--block-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease; 
+}
+
+.cell.preview {
+    background-color: var(--block-color);
+    opacity: 0.5;
+    box-shadow: inset 0 0 5px var(--block-color);
+}
+
+.cell.highlight-clear {
+    background-color: #feca57 !important;
+    box-shadow: inset 0 0 10px #ff9f43, 0 0 5px #ff9f43 !important;
+    transform: scale(1.05); 
+    z-index: 10;
+    position: relative;
+    border-color: #ff9f43;
+    transition: all 0.1s ease;
+}
+
+#tray {
+    display: flex;
+    justify-content: space-between;
+    height: 100px;
+    gap: 10px;
+}
+
+.tray-slot {
+    flex: 1;
+    background-color: var(--grid-bg);
+    border-radius: 8px;
+    opacity: 0.8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0; 
+}
+
+.shape {
+    display: grid;
+    gap: 2px;
+    cursor: grab;
+    --block-size: 16px; 
+}
+
+.shape-block {
+    width: var(--block-size);
+    height: var(--block-size);
+    background-color: var(--block-color);
+    border-radius: 4px;
+    box-shadow: inset 2px 2px 4px rgba(255,255,255,0.4), 
+                inset -2px -2px 4px rgba(0,0,0,0.3),
+                1px 1px 3px rgba(0,0,0,0.2);
+    border: 1px solid var(--block-border);
+    transition: width 0.1s ease, height 0.1s ease, background-color 0.3s ease, border-color 0.3s ease; 
+}
+
+.shape-empty {
+    width: var(--block-size);
+    height: var(--block-size);
+    transition: width 0.1s ease, height 0.1s ease;
+}
+
+.dragging {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.cell.clearing {
+    background-color: #feca57 !important;
+    box-shadow: inset 0 0 10px #ff9f43, 0 0 5px #ff9f43 !important;
+    border-color: #ff9f43;
+    z-index: 10;
+    animation: shatter 0.3s ease-out forwards;
+}
+
+@keyframes shatter {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.8; border-radius: 50%; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+.floating-text {
+    position: absolute;
+    font-weight: 900;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.6), -1px -1px 0px rgba(0,0,0,0.4);
+    pointer-events: none; 
+    z-index: 2000;
+    transform: translate(-50%, -50%);
+    animation: floatUp 0.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    20% { transform: translate(-50%, -60%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -100px) scale(1); }
+}
+
+/* --- RANKING I OKIENKA --- */
+.ranking-btn {
+    background-color: #ff9f43;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.1s;
+}
+
+.ranking-btn:active { transform: scale(0.95); }
+
+#modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 3000;
+}
+
+.modal {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 3001;
+    width: 90%;
+    max-width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal.hidden, #modal-overlay.hidden { display: none; }
+
+.modal h2 { color: #e84393; margin-bottom: 5px; }
+
+.highlight-score {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00cec9;
+}
+
+.modal input {
+    padding: 10px;
+    font-size: 1.1rem;
+    border: 2px solid #ffb6c1;
+    border-radius: 8px;
+    text-align: center;
+    outline: none;
+}
+
+.modal input:focus { border-color: #e84393; }
+
+.action-btn {
+    background-color: #00cec9;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.action-btn.secondary {
+    background-color: #ffb6c1;
+    color: #800020;
+}
+
+#ranking-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#ranking-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #ffe4e1;
+    font-size: 1.1rem;
+}
+
+#ranking-list li:nth-child(1) { font-weight: bold; color: #f1c40f; font-size: 1.2rem; }
+#ranking-list li:nth-child(2) { font-weight: bold; color: #95a5a6; }
+#ranking-list li:nth-child(3) { font-weight: bold; color: #d35400; }

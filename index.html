@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nasz Klon Block Blast</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#db7093">
+    <link rel="apple-touch-icon" href="icon.png">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <div class="score-board">
+                <span>Punkty: </span>
+                <span id="score">0</span>
+            </div>
+            <button id="btn-show-ranking" class="ranking-btn">🏆 Ranking</button>
+            <div class="score-board">
+                <span>Rekord: </span>
+                <span id="best-score">0</span>
+            </div>
+        </header>
+
+        <div id="grid"></div>
+
+        <div id="tray">
+            <div class="tray-slot" id="slot-1"></div>
+            <div class="tray-slot" id="slot-2"></div>
+            <div class="tray-slot" id="slot-3"></div>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="hidden"></div>
+
+    <div id="game-over-modal" class="modal hidden">
+        <h2>Koniec Gry!</h2>
+        <p>Twój wynik: <span id="final-score" class="highlight-score">0</span></p>
+        <input type="text" id="player-name" placeholder="Wpisz swój nick..." maxlength="10">
+        <button id="btn-save-score" class="action-btn">Zapisz i Zagraj</button>
+        <button id="btn-restart" class="action-btn secondary">Zagraj ponownie</button>
+    </div>
+
+    <div id="ranking-modal" class="modal hidden">
+        <h2>Top 10 Graczy</h2>
+        <ul id="ranking-list"></ul>
+        <button id="btn-close-ranking" class="action-btn">Zamknij</button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('Service Worker zarejestrowany!'))
+                .catch(err => console.log('Błąd rejestracji Service Workera:', err));
+            });
+        }
+    </script>
+</body>
+</html>
